@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Calculator from "./Calculator";
-import { on } from "events";
 
 export default function ElectricFieldCalculator() {
   const [charge, setCharge] = useState<string>("");

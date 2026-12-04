@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "update-studio": "sanity deploy",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",
@@ -28,10 +28,13 @@
     "styled-components": "^6.1.13"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
     "@sanity/assist": "^3.0.8",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.0.0",
     "sanity": "^3.59.0",
     "typescript": "^5"
   }

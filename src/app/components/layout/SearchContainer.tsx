@@ -10,7 +10,7 @@ import {
   InputAdornment,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
-import { hashToObject, objectToHash, changeHash } from "@/app/utils/hashTools";
+import { hashToObject, changeHash } from "@/app/utils/hashTools";
 
 export interface SearchHandler {
   (

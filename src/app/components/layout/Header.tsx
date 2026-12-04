@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 
 const Header = () => {
-  let pathName = usePathname();
+  const pathName = usePathname();
   const [isAbsolute, setIsAbsolute] = useState(pathName === "/");
 
   useEffect(() => {

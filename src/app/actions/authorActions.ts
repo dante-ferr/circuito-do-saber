@@ -17,9 +17,8 @@ export async function fetchAllAuthors(): Promise<Author[]> {
   );
 
   const formattedAuthors = authors.map((author: any) => {
-    const { bio, ...rest } = author;
     return {
-      ...rest,
+      ...author,
       bio: blockToJSX(author.bio),
     };
   });

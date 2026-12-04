@@ -1,5 +1,5 @@
 import { projectId, dataset } from "@/sanity/env";
-// @ts-ignore
+// @ts-expect-error -- package ships no type declarations
 import blocksToHtml from "@sanity/block-content-to-html";
 import parse from "html-react-parser";
 
