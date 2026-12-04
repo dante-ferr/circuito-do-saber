@@ -1,5 +1,7 @@
 # Circuito do Saber
 
+**Site em produção: <https://circuito-do-saber.onrender.com/>**
+
 ## Como rodar
 
 Com Docker (só precisa do Docker instalado):
@@ -63,6 +65,14 @@ O Studio em `/admin` exige login numa conta Sanity com acesso ao projeto, e a
 origem (por exemplo `http://localhost:3000`) precisa estar liberada em
 *API → CORS origins* no painel do Sanity.
 
+**Passo para o dono do projeto Sanity (não dá para resolver no código):** para
+usar o Studio em `http://localhost:3000/admin`, acesse
+[sanity.io/manage](https://www.sanity.io/manage), abra o projeto, vá em
+*API → CORS origins → Add CORS origin*, informe `http://localhost:3000` e marque
+**Allow credentials**. Sem isso, o Studio carrega mas não consegue autenticar
+nem ler os documentos a partir do localhost. O restante do site funciona
+normalmente sem essa configuração.
+
 ### Variáveis de ambiente
 
 | Variável | Obrigatória | Padrão | Descrição |
@@ -83,6 +93,13 @@ estaticamente), por isso o `docker compose up --build` as repassa como
 npm run build && npm start     # build de produção
 npm run update-studio          # sanity deploy (requer login no Sanity)
 ```
+
+## Histórico
+
+O Circuito do Saber foi feito em 2024 como projeto do componente curricular de
+Física no IFBA, Campus Seabra, enquanto Dante cursava o Ensino Médio no curso
+Técnico em Informática integrado (2022–2024). O trabalho foi feito em equipe,
+com os colegas listados em Créditos.
 
 ## Créditos
 
