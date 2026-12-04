@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Circuito do Saber
 
-## Getting Started
+## Como rodar
 
-First, run the development server:
+Com Docker (só precisa do Docker instalado):
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker compose up --build      # ou: make run
+# abra http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sem Docker (Node.js 20+):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm ci && npm run dev          # ou: make dev
+# abra http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Não precisa configurar nada: sem variáveis de ambiente, o site lê o conteúdo do
+dataset público do projeto Sanity original. Para usar outra porta no host:
+`HOST_PORT=8080 docker compose up --build`. Para parar e limpar:
+`docker compose down -v` (ou `make down`).
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+Site educativo sobre **eletrostática e eletrodinâmica** para o Ensino Médio,
+desenvolvido em 2024 como trabalho do componente curricular de Física do curso
+Técnico de Nível Médio em Informática do IFBA, Campus Seabra (professor: Nelson
+Costa).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Funcionalidades
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Página inicial** com os posts mais recentes e atalhos para as ferramentas.
+- **Blog** (`/blog`) com busca por título, filtro por categorias e paginação;
+  posts em `/blog/[slug]` com conteúdo rico (Portable Text) vindo do Sanity.
+- **Calculadoras** (`/calculadoras`) de força elétrica, campo elétrico e
+  potencial elétrico.
+- **Quiz** (`/quiz`) de física.
+- **Simuladores** (`/simuladores`): seleção de simuladores de terceiros (PhET),
+  cadastrados no CMS.
+- **Sobre** (`/sobre`) com a equipe, cujos perfis também vêm do CMS.
+- **Sanity Studio** embutido em `/admin` para editar posts, categorias,
+  autores e simuladores.
 
-## Deploy on Vercel
+### Tecnologias
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [Next.js 15](https://nextjs.org) (App Router, Server Components e Server Actions)
+- React 18 e TypeScript
+- Sass (CSS Modules) e Material UI
+- [Sanity](https://www.sanity.io) como CMS headless (`next-sanity`, GROQ)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Conteúdo, credenciais e modo sem Sanity
+
+O site **só lê** conteúdo publicado, então não precisa de token.
+
+| Cenário | O que acontece |
+| --- | --- |
+| Sem `.env` (padrão) | Usa o projeto público `ysnniglp` / dataset `production`. Posts, autores e simuladores aparecem normalmente. |
+| Com seu próprio projeto Sanity | Copie `.env.example` para `.env` (Docker) ou `.env.local` (npm) e preencha o ID e o dataset. |
+| Projeto removido, dataset privado ou sem internet | As páginas continuam respondendo 200 com listas vazias; um aviso `[sanity] query failed` aparece no log do servidor. Posts individuais retornam 404. |
+
+O Studio em `/admin` exige login numa conta Sanity com acesso ao projeto, e a
+origem (por exemplo `http://localhost:3000`) precisa estar liberada em
+*API → CORS origins* no painel do Sanity.
+
+### Variáveis de ambiente
+
+| Variável | Obrigatória | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `SANITY_STUDIO_PROJECT_ID` | Não | `ysnniglp` | ID do projeto Sanity (identificador público). |
+| `SANITY_STUDIO_DATASET` | Não | `production` | Dataset do Sanity. |
+| `SANITY_STUDIO_API_VERSION` | Não | `2024-10-01` | Versão da API do Sanity. |
+| `NEXT_PUBLIC_PROJECT_ID` / `NEXT_PUBLIC_DATASET` | Não | — | Alternativas às duas primeiras, visíveis no navegador (o Studio em `/admin` roda no cliente). |
+| `HOST_PORT` | Não | `3000` | Porta do host usada pelo `docker compose`. |
+
+No Docker, as variáveis também são lidas no build (a página inicial é gerada
+estaticamente), por isso o `docker compose up --build` as repassa como
+`build args`.
+
+### Outros comandos
+
+```bash
+npm run build && npm start     # build de produção
+npm run update-studio          # sanity deploy (requer login no Sanity)
+```
+
+## Créditos
+
+Equipe (conforme a página Sobre): Dante Teles Ferreira (desenvolvimento),
+Caio Valle Moraes de Araújo, Luis Gustavo Oliveira Ferreira, Lunna Santos
+Nunes, Maria Clara Bastos de Oliveira Santos e Yuri Souza Araujo.
