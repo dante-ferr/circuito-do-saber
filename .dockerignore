@@ -1,0 +1,10 @@
+.git
+node_modules
+.next
+dist
+.sanity
+.env
+.env*.local
+Dockerfile
+docker-compose.yml
+README.md

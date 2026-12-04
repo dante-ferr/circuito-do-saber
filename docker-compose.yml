@@ -1,0 +1,18 @@
+name: circuito-do-saber
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        SANITY_STUDIO_PROJECT_ID: ${SANITY_STUDIO_PROJECT_ID:-}
+        SANITY_STUDIO_DATASET: ${SANITY_STUDIO_DATASET:-}
+        SANITY_STUDIO_API_VERSION: ${SANITY_STUDIO_API_VERSION:-}
+    image: circuito-do-saber:local
+    environment:
+      SANITY_STUDIO_PROJECT_ID: ${SANITY_STUDIO_PROJECT_ID:-}
+      SANITY_STUDIO_DATASET: ${SANITY_STUDIO_DATASET:-}
+      SANITY_STUDIO_API_VERSION: ${SANITY_STUDIO_API_VERSION:-}
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    restart: unless-stopped
