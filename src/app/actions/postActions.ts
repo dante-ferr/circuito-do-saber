@@ -1,4 +1,5 @@
-import { standardClient } from "@/sanity/client";
+import { notFound } from "next/navigation";
+import { safeFetch } from "@/sanity/client";
 import blockToJSX from "@/app/utils/blockToJSX";
 import Post from "@/app/types/Post"; // Adjust the import based on your types
 import Category from "../types/Category";
@@ -35,10 +36,10 @@ export async function fetchFilteredPosts(
     slug,
     publishedAt,
   }`;
-  const posts = await standardClient.fetch<Post[]>(query);
+  const posts = await safeFetch<Post[]>(query, {}, []);
 
   const countQuery = `count(${filterQuery})`;
-  const amountOfItems = await standardClient.fetch<number>(countQuery);
+  const amountOfItems = await safeFetch<number>(countQuery, {}, 0);
 
   return { posts, amountOfItems };
 }
@@ -52,11 +53,11 @@ export async function fetchPostPage(slug: string): Promise<Post> {
     publishedAt,
     body,
   }`;
-  const post = await standardClient.fetch(
-    query,
-    { slug },
-    { cache: "no-store" }
-  );
+  const post = await safeFetch<any[]>(query, { slug }, [], {
+    cache: "no-store",
+  });
+
+  if (!post.length) notFound();
 
   const { publishedAt, body, ...rest } = post[0];
 
@@ -75,9 +76,5 @@ export async function fetchCategories(): Promise<Category[]> {
       slug
     }`;
 
-  return await standardClient.fetch<Category[]>(
-    query,
-    {},
-    { cache: "no-store" }
-  );
+  return await safeFetch<Category[]>(query, {}, [], { cache: "no-store" });
 }

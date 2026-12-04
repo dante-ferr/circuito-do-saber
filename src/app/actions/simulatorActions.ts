@@ -1,5 +1,5 @@
 import Simulator from "../types/Simulator";
-import { standardClient } from "@/sanity/client";
+import { safeFetch } from "@/sanity/client";
 
 export async function fetchSimulators(): Promise<Simulator[]> {
   const query = `*[_type == "simulator"]{
@@ -9,11 +9,9 @@ export async function fetchSimulators(): Promise<Simulator[]> {
       image,
     }`;
 
-  const simulators = await standardClient.fetch(
-    query,
-    {},
-    { cache: "no-store" }
-  );
+  const simulators = await safeFetch<Simulator[]>(query, {}, [], {
+    cache: "no-store",
+  });
 
   return simulators;
 }

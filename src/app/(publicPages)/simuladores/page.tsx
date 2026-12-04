@@ -16,7 +16,7 @@ export default async function SimulatorsPage() {
     <div className={styles.page}>
       <h1>Simuladores</h1>
       <div>
-        {simulators ? (
+        {simulators.length ? (
           <>
             <p>Obs: os simuladores a seguir são de terceiros.</p>
             <div className={styles["simulator-grid"]}>
