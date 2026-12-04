@@ -10,7 +10,6 @@ export const metadata = {
 
 export default async function SimulatorsPage() {
   const simulators = await fetchSimulators();
-  console.log(simulators);
 
   return (
     <div className={styles.page}>
